@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Our Love Journey ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#ffd1dc,#ffb6c1);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+color:red;
+overflow:hidden;
+}
+
+/* Card */
+.card{
+background:rgba(255,255,255,0.3);
+padding:40px;
+border-radius:20px;
+max-width:550px;
+position:relative;
+z-index:10;
+}
+
+h2{font-size:42px;}
+p{font-size:22px;}
+
+button{
+padding:14px 28px;
+margin:10px;
+border:none;
+border-radius:20px;
+font-size:20px;
+cursor:pointer;
+background:red;
+color:white;
+transition:0.3s;
+}
+
+.choco{font-size:45px;cursor:pointer;margin:10px;}
+.bigemoji{font-size:90px;}
+
+/* Falling Hearts */
+.heart{
+position:absolute;
+top:-20px;
+font-size:22px;
+animation:fall linear infinite;
+color:#ff3366;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="box">
+<h2>Propose Day 💍</h2>
+<p>
+You are my everything.<br>
+You are the best gift I could ever have.<br>
+I want to be with you my whole life.<br>
+Will you stay with me forever?
+</p>
+
+<button id="yesBtn" onclick="choco()">YES ❤️</button>
+<button id="noBtn" onclick="noClick()">NO</button>
+</div>
+
+<script>
+
+/* ❤️ Continuous Falling Hearts */
+function createHeart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+}
+setInterval(createHeart,300);
+
+
+/* Propose NO logic */
+let noCount=0;
+function noClick(){
+noCount++;
+let yes=document.getElementById("yesBtn");
+let no=document.getElementById("noBtn");
+
+yes.style.transform="scale("+(1+noCount*0.3)+")";
+no.style.transform="scale("+(1-noCount*0.2)+")";
+
+if(noCount>=4){
+no.style.display="none";
+alert("No is not allowed 😜 You belong with me ❤️");
+}
+}
+
+/* Chocolate Day */
+function choco(){
+box.innerHTML="<h2>Chocolate Day 🍫</h2><p>Tap all chocolates</p><div id='c'></div>";
+
+let msgs=[
+"You're sweeter than chocolate ❤️",
+"Sending you endless kisses 💋",
+"I love the way you make me feel 💕",
+"You are my favorite addiction 😍",
+"I want to share every sweet moment with you 💖"
+];
+
+for(let i=0;i<5;i++){
+let s=document.createElement("span");
+s.innerHTML="🍫";
+s.className="choco";
+s.onclick=function(){alert(msgs[i]); this.remove(); check();};
+c.appendChild(s);
+}
+}
+
+function check(){
+if(document.querySelectorAll(".choco").length==0) teddy();
+}
+
+/* Teddy */
+function teddy(){
+box.innerHTML=
+"<h2>Teddy Day 🧸</h2>\
+<div class='bigemoji'>🧸</div>\
+<p>You are my cutest teddy. I want to hug you and always care for you.</p>\
+<button onclick='promise()'>Next ❤️</button>";
+}
+
+/* Promise */
+function promise(){
+box.innerHTML=
+"<h2>Promise Day 🤝</h2>\
+<p>I promise to stay beside you, support you, care for you, and never disappoint you. I will always choose you.</p>\
+<button onclick='hug()'>Next ❤️</button>";
+}
+
+/* Hug (Updated Couple Hug GIF) */
+function hug(){
+box.innerHTML=
+"<h2>Hug Day 🤗</h2>\
+<img src='https://media.giphy.com/media/3M4NpbLCTxBqU/giphy.gif' width='250'><br>\
+<p>You are the warmth of my heart. I want you to feel my heartbeat forever.</p>\
+<button onclick='kiss()'>Next ❤️</button>";
+}
+
+/* Kiss */
+function kiss(){
+box.innerHTML=
+"<h2>Kiss Day 💋</h2>\
+<img src='https://media.giphy.com/media/G3va31oEEnIkM/giphy.gif' width='250'><br>\
+<p>A gentle forehead kiss and a kiss full of love just for you.</p>\
+<h3>Forever Yours ❤️</h3>";
+}
+
+</script>
+
+</body>
+</html>
